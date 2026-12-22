@@ -9,4 +9,20 @@ jobs:
     steps:
       - name: say hello to everyone
         run: echo "Hello Vish"
-    
+  code:
+    runs-on: ubuntu-latest
+    steps:
+      - name: code
+        run: echo "Code"
+
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: test
+        run: echo "test"
+
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: build
+        run: echo "build"
