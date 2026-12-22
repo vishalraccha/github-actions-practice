@@ -10,18 +10,23 @@ jobs:
       - name: say hello to everyone
         run: echo "Hello Vish"
   code:
+    needs: say-hello
     runs-on: ubuntu-latest
     steps:
       - name: code
         run: echo "Code"
 
   test:
+    needs: code
     runs-on: ubuntu-latest
     steps:
       - name: test
         run: echo "test"
 
   build:
+    needs:
+      - code
+      - test
     runs-on: ubuntu-latest
     steps:
       - name: build
