@@ -20,10 +20,9 @@ jobs:
           password: ${{ secrets.DOCKERHUB_TOKEN }}
           
       - name: Build and push with Buildpacks
-        uses: dfreilich/pack-action@v2
-        with:
-          builder: paketobuildpacks/builder-jammy-base
-          image: ${{ vars.DOCKERHUB_USERNAME }}/my-app:latest
-          publish: true
+        run: |
+          pack build ${{ vars.DOCKERHUB_USERNAME }}/my-app:latest \
+            --builder paketobuildpacks/builder-jammy-base \
+            --publish
 
       
