@@ -19,11 +19,11 @@ jobs:
           username: ${{ vars.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
           
-      - name: Build and push
-        uses: docker/build-push-action@v7
+      - name: Build and push with Buildpacks
+        uses: dfreilich/pack-action@v2
         with:
-          context: .
-          push: true
-          tags: ${{ vars.DOCKERHUB_USERNAME }}/my-app:latest
+          builder: paketobuildpacks/builder-jammy-base
+          image: ${{ vars.DOCKERHUB_USERNAME }}/my-app:latest
+          publish: true
 
       
